@@ -1,4 +1,4 @@
-/* Параллакс первого экрана (образец «в сети» parallax-vet-obrazets, Сергей 20.12). Слои двигаются от прокрутки,
+/* Параллакс первого экрана (образец «Всети» parallax-vet-obrazets, Сергей 20.12). Слои двигаются от прокрутки,
    на компьютере — ещё от мыши, на Android — от наклона телефона (на iPhone разрешение на датчики не спрашиваем).
    Кадры считаются только при прокрутке и движении; без движения («меньше движения», версия для слабовидящих) — всё стоит. */
 (function(){
@@ -7,7 +7,7 @@
   var st=sc.querySelector('.pxstage'),q=function(c){return sc.querySelector('.px-'+c)};
   var back=q('back'),paws=q('paws'),mid=q('mid'),near=q('near'),ground=q('ground'),txt=sc.querySelector('.pxtxt');
   var first=d.querySelector('.pxfirst'),hdr=d.querySelector('.hdr');
-  var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
+  var mq=window.vmq||(window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false});
   var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
   var tx=0,ty=0,mx=0,my=0,raf=0,hh=74,still=true;
   function isStill(){return mq.matches||H.getAttribute('data-hc')==='1'}
